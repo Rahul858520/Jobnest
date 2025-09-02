@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Company Profile Form</title>
+    <link rel="stylesheet" href="./css/company_profile.css">
+
+    <script>
+        function validateForm() {
+            var password = document.getElementById("password").value;
+            var confirmPassword = document.getElementById("c_password").value;
+            var email = document.getElementById("companyEmail").value;
+            var contact = document.getElementById("contact").value;
+            var website = document.getElementById("companyWebsite").value;
+            var emailPattern = /^[a-zA-Z0-9._-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,6}$/;
+            var contactPattern = /^[0-9]{10}$/;
+            
+
+            if (password !== confirmPassword) {
+                alert("Passwords do not match");
+                return false;
+            }
+
+            if (!emailPattern.test(email)) {
+                alert("Invalid email format");
+                return false;
+            }
+
+            if (!contactPattern.test(contact)) {
+                alert("Contact number must be 10 digits");
+                return false;
+            }
+
+           
+
+            return true;
+        }
+    </script>
+
+</head>
+<body>
+    <div class="container">
+        <form action="./company_profile.php" method="post" enctype="multipart/form-data" onsubmit="return validateForm()">
+            <h2>Company Profile</h2>
+            <div class="form-group">
+                <input type="text" id="companyName" name="companyName" required>
+                <label for="companyName">Company Name</label>
+            </div>
+            <div class="form-group">
+                <input type="text" id="industry" name="industry" required>
+                <label for="industry">Industry</label>
+            </div>
+            <div class="form-group">
+                <textarea id="companyDescription" name="companyDescription" required></textarea>
+                <label for="companyDescription">Company Description</label>
+            </div>
+            <div class="form-group">
+                <input type="text" id="companyWebsite" name="companyWebsite"  required>
+                <label for="companyWebsite">Company Website</label>
+            </div> 
+            <div class="form-group">
+                <input type="text" id="contact" name="contact" pattern="[0-9]{10}" required>
+                <label for="contact">Contact</label>
+            </div>
+            <div class="form-group">
+                <input type="email" id="companyEmail" name="companyEmail" required>
+                <label for="companyEmail">Email Id</label>
+            </div>
+            <div class="form-group">
+                <input type="file" id="companyLogo" name="companyLogo" accept="image/*" required>
+                <label for="companyLogo">Company Logo</label>
+            </div>
+            <div class="form-group">
+                <input type="text" id="username" name="username" required>
+                <label for="username">User Name</label>
+            </div>
+            <div class="form-group">
+                <input type="password" id="password" name="password" required>
+                <label for="password">Password</label>
+            </div>
+            <div class="form-group">
+                <input type="password" id="c_password" name="c_password" required>
+                <label for="c_password">Confirm Password</label>
+            </div>
+            
+            <div class="form-group">
+                <button type="submit">Submit</button>
+            </div>
+        </form>
+    </div>
+</body>
+</html>

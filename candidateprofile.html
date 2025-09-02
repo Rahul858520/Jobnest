@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Candidate Profile Form</title>
+    <link rel="stylesheet" href="./css/candidateprofile.css" />
+
+    <script>
+      function validateForm() {
+        var password = document.getElementById("password").value;
+        var confirmPassword = document.getElementById("c_password").value;
+        var email = document.getElementById("email").value;
+        var contact = document.getElementById("Contact").value;
+        var emailPattern = /^[a-zA-Z0-9._-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,6}$/;
+        var contactPattern = /^[0-9]{10}$/;
+
+        if (password !== confirmPassword) {
+          alert("Passwords do not match");
+          return false;
+        }
+
+        if (!emailPattern.test(email)) {
+          alert("Invalid email format");
+          return false;
+        }
+
+        if (!contactPattern.test(contact)) {
+          alert("Contact number must be 10 digits");
+          return false;
+        }
+
+        return true;
+      }
+    </script>
+  </head>
+
+  <body>
+    <div class="container">
+      <form
+        action="./candidateprofile.php"
+        method="post"
+        enctype="multipart/form-data"
+        onsubmit="return validateForm()">
+        <h2>Candidate Profile</h2>
+        <div class="form-group">
+          <input type="text" id="candidatename" name="candidatename" required />
+          <label for="candidatename">Candidate Name</label>
+        </div>
+        <div class="form-group">
+          <input
+            type="text"
+            id="Contact"
+            name="Contact"
+            pattern="[0-9]{10}"
+            required />
+          <label for="Contact">Contact</label>
+        </div>
+        <div class="form-group">
+          <input type="email" id="email" name="email" required />
+          <label for="email">Email</label>
+        </div>
+        <div class="form-group">
+          <input type="text" id="Qualification" name="Qualification" required />
+          <label for="Qualification">Qualification</label>
+        </div>
+        <div class="form-group">
+                <input type="file" id="photo" name="photo" accept="image/*" required>
+                <label for="companyLogo">Profile Picture</label>
+        </div>
+        <div class="form-group">
+          <input type="text" id="username" name="username" required />
+          <label for="username">User Name</label>
+        </div>
+        <div class="form-group">
+          <input type="password" id="password" name="password" required />
+          <label for="password">Password</label>
+        </div>
+        <div class="form-group">
+          <input type="password" id="c_password" name="c_password" required />
+          <label for="c_password">Confirm Password</label>
+        </div>
+        <div class="form-group">
+          <button type="submit">Submit</button>
+        </div>
+      </form>
+    </div>
+  </body>
+</html>
